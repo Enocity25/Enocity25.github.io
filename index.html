@@ -167,7 +167,7 @@ section.block{padding:clamp(80px,10vw,150px) 0}
 .card:nth-child(5n+3){grid-column:span 4}.card:nth-child(5n+4){grid-column:span 4}.card:nth-child(5n){grid-column:span 4}
 .card .thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:#d9d9d9;border-radius:2px}
 .card:nth-child(5n+1) .thumb,.card:nth-child(5n+2) .thumb{aspect-ratio:16/11}
-@media(min-width:901px){.card:last-child:nth-child(5n+3){grid-column:span 12}.card:last-child:nth-child(5n+3) .thumb{aspect-ratio:21/9}.card:last-child:nth-child(5n+1){grid-column:span 12}.card:last-child:nth-child(5n+1) .thumb{aspect-ratio:21/9}}
+@media(min-width:901px){.card:nth-last-child(2):nth-child(5n+3),.card:last-child:nth-child(5n+4){grid-column:span 6}.card:last-child:nth-child(5n+3){grid-column:span 12}.card:last-child:nth-child(5n+3) .thumb{aspect-ratio:21/9}.card:last-child:nth-child(5n+1){grid-column:span 12}.card:last-child:nth-child(5n+1) .thumb{aspect-ratio:21/9}}
 .card .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform 1.1s var(--ease),filter .6s}
 .card:hover .thumb img{transform:scale(1.045)}
 .card .thumb .tag{position:absolute;left:12px;top:12px;background:var(--ink);color:var(--paper);padding:5px 9px;border-radius:2px}
@@ -596,6 +596,7 @@ const SHOWREEL = "";   // a Drive or YouTube link to a 60-90 second reel, if you
 const PROJECTS = [
   {cat:"ad",        title:"Dave's glow-up: a website story", blurb:"A struggling business owner gets a new website and his phone starts ringing. Vertical story ad for Untitled, a web design agency.", video:"https://drive.google.com/file/d/1BhdPEyeBt4BPeox7Bw7MkjiFDnSqczn2/view", tall:true, len:"1:07"},
   {cat:"ad",        title:"Reign & Stone: Mix-Up at the Gym", blurb:"A 3D brand commercial set at the gym, made for Reign & Stone, a brand of luxury tumblers and personalised charms.", video:"https://drive.google.com/file/d/1qSuLG0EFHHH0ZF4fbSa5czt9gg5rNwpj/view"},
+  {cat:"ad",        title:"Machine for the old", blurb:"A warm, vertical 3D product ad for a machine made for older people, opening in a busy family home as the kids run in through the front door.", video:"https://drive.google.com/file/d/1TMSnfRTKufsvJDgxveFeyLRHYwjo1Wzo/view", tall:true},
   {cat:"twod",      title:"American Express ad", blurb:"A 2D cartoon ad in a simple stick-figure style, made in vertical format.", video:"https://drive.google.com/file/d/1oRdclA_-iVMNrWuIwpOpo0NJZD-774m0/view", tall:true, style:"2D"},
   {cat:"explainer", title:"'Over Coffee': TWS partner intro", blurb:"Two partners talk business over coffee in a town square. Dutch-language explainer for TWS Projects.", video:"https://drive.google.com/file/d/1zGHEjYV2qfdEnyO75XUhrsn-aErEXlqn/view", len:"1:18"},
   {cat:"story",     title:"How we met: a wedding story", blurb:"A couple's love story, from first messages and everyday moments to snowy trips and a seaside wedding.", video:"https://drive.google.com/file/d/1U4bq6U7ccivZJiboGPL8jB5kfrDo0NA_/view"}  /* revised cut: 1IHvFGkiG5mxeF4Ea01Q_nNYWmgSlfA5E, switch once its link is view-only */,
@@ -609,7 +610,7 @@ const PROJECTS = [
   {cat:"ad",        title:"Dr Diana: a dentist kids will love", blurb:"Dr Diana welcomes young patients to Native Dental with a wave, a toothbrush and a little sparkle. Character film built from the sheets in the Characters section.", video:"https://drive.google.com/file/d/1E2UDgu_KamQnLoTKApXBy70R9gsUWuQa/view", len:"0:18"}
 ];
 /* Frames shown inside the E in the hero: positions in PROJECTS, counting from 0 */
-const HERO_FRAMES = [12, 1, 0, 10];
+const HERO_FRAMES = [13, 1, 0, 11];
 
 const labels={ad:"Story ad",explainer:"Explainer",story:"Personal story",kids:"Kids",series:"Series",twod:"2D animation"};
 const driveId=url=>{ const m=(url||"").match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]{20,})/); return m?m[1]:""; };
