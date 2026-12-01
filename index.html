@@ -440,7 +440,8 @@ section.block{position:relative}
       <button aria-pressed="false" data-filter="explainer">Explainers</button>
       <button aria-pressed="false" data-filter="story">Personal stories</button>
       <button aria-pressed="false" data-filter="series">Series</button>
-      <button aria-pressed="false" data-filter="twod">2D</button>
+      <button aria-pressed="false" data-filter="style:Realistic">Realistic</button>
+      <button aria-pressed="false" data-filter="style:2D">2D</button>
     </div>
     <div class="grid" id="grid"></div>
   </div>
@@ -598,6 +599,10 @@ const PROJECTS = [
   {cat:"ad",        title:"Reign & Stone: Mix-Up at the Gym", blurb:"A 3D brand commercial set at the gym, made for Reign & Stone, a brand of luxury tumblers and personalised charms.", video:"https://drive.google.com/file/d/1qSuLG0EFHHH0ZF4fbSa5czt9gg5rNwpj/view"},
   {cat:"ad",        title:"Machine for the old", blurb:"A warm, vertical 3D product ad for a machine made for older people, opening in a busy family home as the kids run in through the front door.", video:"https://drive.google.com/file/d/1TMSnfRTKufsvJDgxveFeyLRHYwjo1Wzo/view", tall:true},
   {cat:"twod",      title:"American Express ad", blurb:"A 2D cartoon ad in a simple stick-figure style, made in vertical format.", video:"https://drive.google.com/file/d/1oRdclA_-iVMNrWuIwpOpo0NJZD-774m0/view", tall:true, style:"2D"},
+  {cat:"ad",        title:"Estate Luxe: a luxury home tour", blurb:"A presenter in a white suit walks us through a clifftop villa at sunset, from the infinity pool to the open-plan living room and kitchen, ending on the Estate Luxe logo: Luxury Redefined.", video:"https://drive.google.com/file/d/15rMnEX0Oc58l-8nfYipHLd8Tk4Ibz4cm/view", len:"0:26", style:"Realistic"},
+  {cat:"story",     title:"The proposal", blurb:"A candlelit dinner by tall arched windows. The waiter lifts the cloche to reveal a ring box, he goes down on one knee, and she says yes.", video:"https://drive.google.com/file/d/1kde-3BZwppw8zuzJMkgaOqJpmaopNRQN/view", len:"0:35"},
+  {cat:"ad",        title:"The perfect burger", blurb:"A sizzling patty, melting cheese and falling onions, then the whole burger builds itself in mid-air through the steam and lands on slate. Vertical food ad.", video:"https://drive.google.com/file/d/1oJuuyGzCJV3BoDI3-Sf7SAnfMQsRTpV7/view", tall:true, len:"0:10", style:"Realistic"},
+  {cat:"ad",        title:"Herbal Wellness: talk-to-camera ad", blurb:"A friendly host in a sunlit kitchen introduces a bottle of Herbal Wellness, surrounded by fresh herbs and lemon. A natural, creator-style product spot.", video:"https://drive.google.com/file/d/1QyKEAQSg4fJsa3f5MgcbJerqPx4hU1_r/view", len:"0:25", style:"Realistic"},
   {cat:"explainer", title:"'Over Coffee': TWS partner intro", blurb:"Two partners talk business over coffee in a town square. Dutch-language explainer for TWS Projects.", video:"https://drive.google.com/file/d/1zGHEjYV2qfdEnyO75XUhrsn-aErEXlqn/view", len:"1:18"},
   {cat:"story",     title:"How we met: a wedding story", blurb:"A couple's love story, from first messages and everyday moments to snowy trips and a seaside wedding.", video:"https://drive.google.com/file/d/1U4bq6U7ccivZJiboGPL8jB5kfrDo0NA_/view"}  /* revised cut: 1IHvFGkiG5mxeF4Ea01Q_nNYWmgSlfA5E, switch once its link is view-only */,
   {cat:"ad",        title:"Dr Jet: the founders' story", blurb:"Two friends leave dead-end routines behind and open their own car detailing clinic. Vertical brand story for Dr Jet Detailing Clinic.", video:"https://drive.google.com/file/d/1OnV9gcIDGU9snR8GYbBz3ZLCY57pbVlC/view", tall:true, len:"1:38"},
@@ -610,7 +615,7 @@ const PROJECTS = [
   {cat:"ad",        title:"Dr Diana: a dentist kids will love", blurb:"Dr Diana welcomes young patients to Native Dental with a wave, a toothbrush and a little sparkle. Character film built from the sheets in the Characters section.", video:"https://drive.google.com/file/d/1E2UDgu_KamQnLoTKApXBy70R9gsUWuQa/view", len:"0:18"}
 ];
 /* Frames shown inside the E in the hero: positions in PROJECTS, counting from 0 */
-const HERO_FRAMES = [13, 1, 0, 11];
+const HERO_FRAMES = [17, 1, 4, 5];
 
 const labels={ad:"Story ad",explainer:"Explainer",story:"Personal story",kids:"Kids",series:"Series",twod:"2D animation"};
 const driveId=url=>{ const m=(url||"").match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]{20,})/); return m?m[1]:""; };
@@ -642,7 +647,7 @@ lb.addEventListener('click',e=>{ if(e.target===lb) lb.close(); });
 /* Work grid */
 const grid=document.getElementById('grid');
 grid.innerHTML=PROJECTS.map((p,i)=>`
-  <button class="card" data-cat="${p.cat}" data-i="${i}" type="button" data-reveal>
+  <button class="card" data-cat="${p.cat}" data-style="${p.style||'3D'}" data-i="${i}" type="button" data-reveal>
     <div class="thumb">${IMG(autoThumb(p),'loading="lazy"')}<span class="tag mono">${labels[p.cat]}</span><span class="go mono">${p.video?'Play film ↗':'Coming soon'}</span></div>
     <div class="meta mono"><span>${pad(i+1)}</span><span>${p.len?p.len+' — ':''}${p.style||'3D'} — ${p.tall?'9:16':'16:9'}</span></div>
     <h3>${p.title}</h3>
@@ -653,7 +658,7 @@ document.getElementById('filmcount').textContent=PROJECTS.filter(p=>p.video).len
 grid.addEventListener('click',e=>{ const c=e.target.closest('.card'); if(c) openFilm(c.dataset.i); });
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  const f=b.dataset.filter; document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hidden',f!=='all'&&c.dataset.cat!==f));
+  const f=b.dataset.filter; document.querySelectorAll('.card').forEach(c=>{ const show=f==='all'||(f.startsWith('style:')?c.dataset.style===f.slice(6):c.dataset.cat===f); c.classList.toggle('hidden',!show); });
 }));
 
 /* Background video: still poster only if the visitor prefers less motion */
