@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enoch A — AI animated films in every style</title>
 <meta name="description" content="Enoch A makes AI animated films in Pixar-style 3D, realistic and cinematic, 2D cartoon, anime, claymation and other stylised looks: story ads, brand films, explainers, wedding stories and series episodes, from your script to a finished film.">
-<meta name="theme-color" content="#1C1E22">
+<meta name="theme-color" content="#1E2238">
 <link rel="canonical" href="https://enocity25.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -10 174 190'%3E%3Cpath fill='%231C1E22' d='M22 0h100l26 42H48ZM0 56h80l26 42H48v20h74l26 42H0Z'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -481,6 +481,111 @@ header.solid{background:rgba(243,243,243,.86)}
 .style-card .go2{display:inline-flex;gap:8px;margin-top:18px;font-weight:700;color:var(--green)}
 .style-card:nth-child(1) .pic{background:#E7EFE9}.style-card:nth-child(2) .pic{background:#F6E6DA}.style-card:nth-child(3) .pic{background:#E1ECF5}
 @media(max-width:900px){.style-cards{grid-template-columns:1fr}}
+
+/* ===== v7.1 — no dark panels: featured player, process and buttons go light/green ===== */
+.feature{background:linear-gradient(135deg,#DCE8F4 0%,#EFE4F2 50%,#F8E1CF 100%)}
+.feature .slide .bg{filter:blur(34px) brightness(1.08) saturate(1.15);opacity:.95}
+.feature .slide.tall::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.35),transparent 30%,transparent 70%,rgba(255,255,255,.35));pointer-events:none}
+.feature .slide.tall img{filter:drop-shadow(0 24px 40px rgba(60,40,30,.3))}
+.window,.about .window-sm,.e3d .halo{background-color:var(--mint-2)}
+.plate button{background:var(--mint-2)}
+.card .thumb{background:var(--mint)}
+.btn-ink{background:var(--green);color:#fff}
+.btn-ink:hover{background:var(--green-deep)}
+.green{background:linear-gradient(160deg,#FBEFE5 0%,#F8E3D3 55%,#F3DDE6 100%);color:var(--ink)}
+.green::before{background:radial-gradient(closest-side,rgba(255,255,255,.7),transparent)}
+.green .sec-head{border-color:var(--line)}
+.green .sec-head .num,.green .sec-head p{color:var(--text-2)}
+.green .steps,.green .step+.step,.green .step:nth-child(n+3){border-color:rgba(120,70,40,.18)}
+.green .step p{color:var(--text-2)}
+.green .step .mono{color:#B8693A}
+.green .step::before{-webkit-text-stroke:1.5px rgba(200,120,70,.7)}
+.green .step:hover{background:rgba(255,255,255,.55)}
+
+/* ===== v7.2 — backgrounds: no black, no green (green stays only on buttons and small accents) ===== */
+:root{--cloud:#EEF1F8;--lilac:#E6E1F6}
+.hero .mesh i:nth-child(1){background:#DCD5F4}
+.dark{background:var(--cloud)}
+.reel{background:linear-gradient(180deg,var(--paper),var(--cloud))}
+.ribbons{background:linear-gradient(var(--cloud) 50%,var(--paper) 50%)}
+#reviews::before{background:radial-gradient(closest-side,rgba(230,225,246,.8),transparent)}
+.dark.block::before{background:radial-gradient(closest-side,rgba(248,225,207,.7),transparent)}
+.dark.contact{background:linear-gradient(160deg,#E6E1F6 0%,#DCE8F4 45%,#F8E1CF 100%);color:var(--ink)}
+.dark.contact .lead{color:var(--text-2)}
+.contact h2 .hl{color:#C8743F}
+.dark.contact form label{color:var(--muted)}
+.dark.contact form input,.dark.contact form textarea{color:var(--ink);border-color:rgba(28,30,34,.22)}
+.dark.contact form input:focus,.dark.contact form textarea:focus{border-color:var(--ink)}
+.dark.contact form ::placeholder{color:#8B8E95}
+.dark.contact .btn-green{background:var(--green);color:#fff;box-shadow:0 14px 30px -14px rgba(47,122,85,.8)}
+.dark.contact .btn-green:hover{background:#286A49}
+.dark.contact .btn-line{color:var(--ink)}
+.dark.contact .btn-line:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.foot .big{color:var(--ink)}
+.foot .big svg path{fill:var(--ink)}
+.foot .row2{color:var(--muted);border-color:var(--line)}
+.foot .row2 a:hover{color:var(--ink)}
+.dark.contact .mono{color:var(--muted)!important}
+
+/* =====================================================================
+   v8 — DEEP INDIGO THEME (chosen Dec 2026)
+   Background: Indigo #1E2238 / #262B47 / #2E3456   Accent: Peach #E0975F / #C8743F
+   Text: Logo Grey #F3F3F3. The E logo appears in its grey version on indigo.
+   ===================================================================== */
+:root{
+  --indigo:#1E2238; --indigo-2:#262B47; --indigo-3:#2E3456; --violet:#3B3F7A; --plum:#5A3F63;
+  --ink:#F3F3F3; --muted:#AEB2C8; --muted-d:#AEB2C8; --text-2:#C9CCDA; --line:rgba(243,243,243,.14); --line-d:rgba(243,243,243,.14);
+  --green:#E0975F; --green-deep:#C8743F; --green-light:#F4C9A8; --mint:#2E3456; --mint-2:#2E3456; --cloud:#262B47;
+  --dark-text:#1E2238;
+}
+body{background:var(--indigo);color:var(--ink)}
+.hero,.filmstrip,.styles-sec,.light,#work,#services,#about{background:var(--indigo)}
+.reel{background:linear-gradient(180deg,var(--indigo),var(--indigo-2))}
+.ribbons{background:linear-gradient(var(--indigo-2) 50%,var(--indigo) 50%)}
+.dark{background:var(--indigo-2);color:var(--ink)}
+#reviews{background:var(--indigo)}
+.green{background:linear-gradient(160deg,#262B47 0%,#2B2F55 55%,#3A2F4E 100%);color:var(--ink)}
+.dark.contact{background:linear-gradient(160deg,#262B47 0%,#2E3466 50%,#4A3557 100%);color:var(--ink)}
+header.solid{background:rgba(30,34,56,.86);border-color:var(--line)}
+.hero .mesh i:nth-child(1){background:#3B3F7A}
+.hero .mesh i:nth-child(2){background:#5A3F63}
+.hero .mesh i:nth-child(3){background:#2E4B6E}
+.hl-grad,.hero h1 .hl-grad{background:linear-gradient(95deg,#F4C9A8 0%,#E0975F 50%,#C9B6F2 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.contact h2 .hl{color:#F0B184}
+/* light chips and labels keep dark text */
+.feature .play,.card .thumb .go,.plate .pp,.fs-card .lab,.logo-stage .tag,dialog .close{color:#1C1E22}
+.logo-stage .tag{background:rgba(243,243,243,.9)}
+.fs-card .lab small{color:#C8743F}
+/* buttons and accents in peach, with dark text */
+.btn-green,.btn-ink,.dark.contact .btn-green{background:var(--green);color:var(--dark-text);box-shadow:0 14px 30px -14px rgba(224,151,95,.7)}
+.btn-green:hover,.btn-ink:hover,.dark.contact .btn-green:hover{background:#F0A872}
+.btn-line:hover,.hero .btn-line:hover,.light .btn-line:hover,.dark .btn-line:hover,.dark.contact .btn-line:hover{background:#F3F3F3;color:var(--dark-text);border-color:#F3F3F3}
+.nav .cta:hover{background:var(--green);border-color:var(--green);color:var(--dark-text)}
+.cursor{color:var(--dark-text)}
+.styles .st:hover{color:var(--dark-text)}
+.row:hover,.row:hover .mono,.row:hover span:last-child{color:var(--dark-text)}
+.rb1{color:var(--dark-text)}
+.rb2{background:#C9B6F2}
+/* cards and panels */
+.feature{background:linear-gradient(135deg,#2E3456,#3B3F7A 55%,#5A3F63)}
+.feature .slide .bg{filter:blur(34px) brightness(.72) saturate(1.1)}
+.feature .slide.tall::after{background:none}
+.style-card,.quote{background:var(--indigo-2);border-color:var(--line)}
+.style-card .chips span{background:rgba(224,151,95,.15);color:#F4C9A8}
+.style-card:nth-child(1) .pic,.style-card:nth-child(2) .pic,.style-card:nth-child(3) .pic{background:var(--indigo-3)}
+.card .thumb,.plate button,.window,.about .window-sm{background-color:var(--indigo-3)}
+.green .step::before{-webkit-text-stroke:1.5px rgba(240,177,132,.7)}
+.green .step .mono{color:#F0B184}
+.green .steps,.green .step+.step,.green .step:nth-child(n+3){border-color:var(--line)}
+.green .step:hover{background:rgba(255,255,255,.05)}
+.green::before,.dark.block::before,#reviews::before{background:radial-gradient(closest-side,rgba(201,182,242,.16),transparent)}
+.dark.contact form input,.dark.contact form textarea{color:var(--ink);border-color:rgba(243,243,243,.25)}
+.dark.contact form input:focus,.dark.contact form textarea:focus{border-color:#F0B184}
+.dark.contact form ::placeholder{color:#7E83A0}
+.logo-stage .floor{background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent)}
+.about .about-e{filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))}
+.card:hover .thumb{box-shadow:0 34px 60px -30px rgba(0,0,0,.8)}
+.style-card:hover{box-shadow:0 40px 70px -40px rgba(0,0,0,.8)}
 </style>
 </head>
 <body>
@@ -896,7 +1001,7 @@ document.querySelectorAll('.sec-head h2,.contact h2').forEach(h=>{ h.innerHTML=`
   const objs=[...document.querySelectorAll('.e3d')].map(el=>{
     const n=el.classList.contains('hero-e')?24:14, depth=el.classList.contains('hero-e')?72:36;
     let html='<i class="halo"></i>';
-    for(let i=n;i>=2;i--) html+=`<i class="ly" style="--z:${(-i*depth/n).toFixed(1)}px;--c:${mix('#2F7A55','#0E261B',i/n)}"></i>`;
+    for(let i=n;i>=2;i--) html+=`<i class="ly" style="--z:${(-i*depth/n).toFixed(1)}px;--c:${mix('#E0975F','#8A4B2A',i/n)}"></i>`;
     html+='<i class="edge"></i>';
     el.insertAdjacentHTML('afterbegin',html);
     const o={el,area:el.closest('section'),tx:0,ty:0,cx:0,cy:0,vis:true,base:el.classList.contains('hero-e')?20:16};
@@ -977,12 +1082,12 @@ document.querySelectorAll('.style-card').forEach(c=>c.addEventListener('click',(
   const loader=new THREE.TextureLoader();
   const poster=loader.load('media/hero-poster.jpg'); poster.encoding=THREE.sRGBEncoding;
   const face=new THREE.MeshBasicMaterial({map:poster});
-  const side=new THREE.MeshStandardMaterial({color:new THREE.Color(0x2F7A55).convertSRGBToLinear(),roughness:.42,metalness:.1});
+  const side=new THREE.MeshStandardMaterial({color:new THREE.Color(0xE0975F).convertSRGBToLinear(),roughness:.42,metalness:.1});
   const mesh=new THREE.Mesh(geo,[face,side]);
   const group=new THREE.Group(); group.add(mesh); scene.add(group);
   scene.add(new THREE.AmbientLight(0xffffff,.45));
   const key=new THREE.DirectionalLight(0xffffff,.85); key.position.set(-300,400,500); scene.add(key);
-  const rim=new THREE.DirectionalLight(0xB9E0C8,.55); rim.position.set(400,-100,-300); scene.add(rim);
+  const rim=new THREE.DirectionalLight(0xC9B6F2,.7); rim.position.set(400,-100,-300); scene.add(rim);
   const v=document.getElementById('bgvideo');
   if(v&&!reduceMotion){
     const vt=new THREE.VideoTexture(v); vt.encoding=THREE.sRGBEncoding;
